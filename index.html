@@ -1,0 +1,369 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&family=Cairo:wght@300;400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --teal:#0E9AA0;--teal-dark:#0B7A80;--teal-light:#E0F5F6;
+  --blue:#1A8FD1;--blue-dark:#0E6BA8;--blue-light:#D0EEFA;
+  --deep:#042C45;--gray:#5F6368;--gray-soft:#F5F7F8;--white:#fff;
+}
+body{font-family:'DM Sans',sans-serif;color:var(--deep);background:var(--white);overflow-x:hidden;}
+body.ar{font-family:'Cairo',sans-serif;direction:rtl;}
+body.ar *{font-family:'Cairo',sans-serif;}
+
+/* LANG BAR */
+.lang-bar{background:var(--deep);padding:0.45rem 3rem;display:flex;justify-content:flex-end;gap:6px;}
+.lang-btn{background:transparent;border:0.5px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.5);font-size:11px;letter-spacing:1px;padding:3px 12px;border-radius:20px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+.lang-btn.active{background:var(--teal);border-color:var(--teal);color:#fff;}
+.lang-btn:hover:not(.active){border-color:rgba(255,255,255,0.5);color:#fff;}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;border-bottom:0.5px solid rgba(14,154,160,0.15);background:#fff;}
+.nav-logo-wrap{display:flex;align-items:center;gap:12px;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:13px;color:var(--gray);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--teal);}
+.nav-cta{background:var(--teal);color:#fff;font-size:13px;font-weight:500;padding:9px 22px;border-radius:6px;border:none;cursor:pointer;transition:background 0.2s;}
+.nav-cta:hover{background:var(--teal-dark);}
+
+/* LOGO SVG in nav */
+.nav-logo-svg{width:52px;height:52px;}
+.nav-brand{line-height:1.1;}
+.nav-brand-main{font-size:15px;font-weight:600;color:var(--deep);}
+.nav-brand-main span{color:var(--teal);font-weight:400;}
+.nav-brand-sub{font-size:10px;color:var(--blue);letter-spacing:0.3px;margin-top:1px;}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:500px;background:var(--deep);overflow:hidden;}
+body.ar .hero{direction:rtl;}
+.hero-left{padding:4.5rem 3rem 4.5rem 3.5rem;display:flex;flex-direction:column;justify-content:center;}
+body.ar .hero-left{padding:4.5rem 3.5rem 4.5rem 3rem;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(14,154,160,0.15);border:0.5px solid rgba(14,154,160,0.4);color:rgba(160,230,233,0.9);font-size:11px;letter-spacing:1.5px;padding:5px 14px;border-radius:20px;width:fit-content;margin-bottom:1.8rem;}
+.hero-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--teal);}
+.hero-h1{font-family:'Playfair Display',serif;font-size:42px;font-weight:600;line-height:1.15;color:#fff;margin-bottom:1.2rem;}
+body.ar .hero-h1{font-family:'Cairo',sans-serif;font-size:38px;}
+.hero-h1 em{color:var(--teal);font-style:normal;}
+.hero-sub{font-size:15px;font-weight:300;line-height:1.7;color:rgba(200,235,240,0.8);margin-bottom:1.8rem;max-width:400px;}
+.hero-quote{font-family:'Cairo',sans-serif;font-size:18px;color:rgba(160,220,230,0.55);margin-bottom:2rem;direction:rtl;font-weight:300;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-p{background:var(--teal);color:#fff;font-size:13px;font-weight:500;padding:11px 28px;border-radius:6px;border:none;cursor:pointer;transition:background 0.2s;}
+.btn-p:hover{background:var(--teal-dark);}
+.btn-o{background:transparent;color:rgba(200,235,240,0.85);font-size:13px;padding:11px 28px;border-radius:6px;border:0.5px solid rgba(200,235,240,0.3);cursor:pointer;transition:border-color 0.2s;}
+.btn-o:hover{border-color:rgba(200,235,240,0.7);}
+.hero-right{display:flex;align-items:center;justify-content:center;padding:2rem;}
+
+/* STATS */
+.stats-bar{display:grid;grid-template-columns:repeat(3,1fr);background:var(--teal-light);border-bottom:0.5px solid rgba(14,154,160,0.15);}
+.stat{padding:1.6rem 2rem;text-align:center;border-right:0.5px solid rgba(14,154,160,0.15);}
+.stat:last-child{border-right:none;}
+.stat-num{font-family:'Playfair Display',serif;font-size:30px;font-weight:600;color:var(--teal);}
+.stat-label{font-size:11px;color:var(--gray);letter-spacing:0.8px;margin-top:3px;}
+
+/* SECTIONS */
+.section{padding:4.5rem 3.5rem;}
+.sec-label{font-size:10px;letter-spacing:2px;color:var(--teal);font-weight:500;margin-bottom:0.8rem;}
+.sec-title{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;color:var(--deep);line-height:1.2;margin-bottom:0.8rem;}
+body.ar .sec-title{font-family:'Cairo',sans-serif;font-size:28px;}
+.sec-sub{font-size:14px;color:var(--gray);line-height:1.7;max-width:500px;margin-bottom:2.5rem;}
+
+/* SERVICES */
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.srv-card{background:#fff;border:0.5px solid rgba(14,154,160,0.18);border-radius:10px;padding:1.6rem;transition:border-color 0.2s;}
+.srv-card:hover{border-color:var(--teal);}
+.srv-icon{width:40px;height:40px;border-radius:8px;background:var(--teal-light);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;}
+.srv-title{font-size:14px;font-weight:500;color:var(--deep);margin-bottom:0.4rem;}
+.srv-desc{font-size:12px;color:var(--gray);line-height:1.6;}
+.srv-tag{display:inline-block;margin-top:0.8rem;font-size:10px;letter-spacing:1px;color:var(--teal);background:var(--teal-light);padding:2px 9px;border-radius:20px;}
+
+/* LANGS */
+.langs-sec{background:var(--deep);padding:3.5rem;}
+.langs-sec .sec-label{color:rgba(160,230,233,0.7);}
+.langs-sec .sec-title{color:#fff;}
+.langs-sec .sec-sub{color:rgba(200,235,240,0.65);}
+.langs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.lang-card{background:rgba(14,154,160,0.1);border:0.5px solid rgba(14,154,160,0.3);border-radius:8px;padding:1.2rem;text-align:center;}
+.lang-flag{font-size:26px;margin-bottom:0.4rem;}
+.lang-name{font-size:13px;font-weight:500;color:#fff;}
+.lang-native{font-size:11px;color:rgba(160,230,233,0.7);margin-top:2px;}
+
+/* WHY */
+.why-sec{background:var(--gray-soft);padding:4.5rem 3.5rem;}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;}
+.why-pts{display:flex;flex-direction:column;gap:1.3rem;}
+.why-pt{display:flex;gap:14px;align-items:flex-start;}
+.why-num{min-width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;}
+.why-pt-title{font-size:14px;font-weight:500;color:var(--deep);margin-bottom:3px;}
+.why-pt-text{font-size:12px;color:var(--gray);line-height:1.6;}
+
+/* CONTACT */
+.contact-sec{background:#fff;padding:4.5rem 3.5rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;}
+.c-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:1.5rem;}
+.c-icon{width:38px;height:38px;border-radius:8px;background:var(--teal-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.c-label{font-size:11px;color:var(--gray);margin-bottom:2px;}
+.c-val{font-size:13px;font-weight:500;color:var(--deep);}
+.c-val.link{color:var(--teal);}
+.form-lbl{font-size:11px;color:var(--gray);display:block;margin-bottom:4px;}
+.form-row{margin-bottom:0.9rem;}
+.form-inp{width:100%;padding:10px 13px;border:0.5px solid rgba(14,154,160,0.25);border-radius:7px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--deep);background:#fff;outline:none;transition:border-color 0.2s;}
+body.ar .form-inp{font-family:'Cairo',sans-serif;text-align:right;}
+.form-inp:focus{border-color:var(--teal);}
+textarea.form-inp{resize:vertical;min-height:90px;}
+.form-sub{width:100%;background:var(--teal);color:#fff;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:12px;border-radius:7px;border:none;cursor:pointer;transition:background 0.2s;margin-top:0.4rem;}
+.form-sub:hover{background:var(--teal-dark);}
+body.ar .form-sub{font-family:'Cairo',sans-serif;}
+
+/* FOOTER */
+footer{background:var(--deep);padding:2rem 3.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.foot-brand{font-family:'Playfair Display',serif;font-size:15px;color:#fff;}
+.foot-brand span{color:var(--teal);}
+.foot-links{display:flex;gap:1.5rem;}
+.foot-links a{font-size:12px;color:rgba(200,235,240,0.5);text-decoration:none;transition:color 0.2s;}
+.foot-links a:hover{color:rgba(200,235,240,0.9);}
+.foot-copy{font-size:11px;color:rgba(200,235,240,0.3);}
+</style>
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <button class="lang-btn" onclick="setLang('tr')">TR</button>
+  <button class="lang-btn" onclick="setLang('en')">EN</button>
+  <button class="lang-btn active" onclick="setLang('ar')">AR</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo-wrap">
+    <!-- Refined logo based on uploaded design: arrows + Arabic calligraphy + tercüman -->
+    <svg class="nav-logo-svg" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Upward arrow (teal) -->
+      <polygon points="10,26 17,14 24,26 20,26 20,38 14,38 14,26" fill="#0E9AA0"/>
+      <!-- Rightward arrow (blue) -->
+      <polygon points="10,30 10,36 30,36 30,42 42,33 30,24 30,30" fill="#1A8FD1"/>
+    </svg>
+    <div class="nav-brand">
+      <div class="nav-brand-main">اليسر – <span>Tercüman</span></div>
+      <div class="nav-brand-sub">للترجمة المحلفة · Yeminli Tercüme</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" data-tr="Hizmetler" data-en="Services" data-ar="الخدمات">الخدمات</a></li>
+    <li><a href="#" data-tr="Diller" data-en="Languages" data-ar="اللغات">اللغات</a></li>
+    <li><a href="#" data-tr="Hakkımızda" data-en="About" data-ar="من نحن">من نحن</a></li>
+    <li><a href="#" data-tr="İletişim" data-en="Contact" data-ar="اتصل بنا">اتصل بنا</a></li>
+  </ul>
+  <button class="nav-cta" data-tr="Teklif Al" data-en="Get a Quote" data-ar="احصل على عرض">احصل على عرض</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-badge"><div class="hero-badge-dot"></div><span data-tr="NEVŞEHİR · TÜRKİYE" data-en="NEVŞEHİR · TURKEY" data-ar="نوشهير · تركيا">نوشهير · تركيا</span></div>
+    <h1 class="hero-h1" data-tr="Diller arasında<br><em>köprü kuruyoruz.</em>" data-en="Bridging languages,<br><em>connecting worlds.</em>" data-ar="نجسر الفجوة<br><em>بين اللغات.</em>">نجسر الفجوة<br><em>بين اللغات.</em></h1>
+    <p class="hero-sub" data-tr="Türkiye'de Arapça ve Türkçe arasında yeminli ve profesyonel tercüme hizmetleri sunuyoruz." data-en="We provide sworn and professional translation services between Arabic and Turkish in Turkey." data-ar="نقدم خدمات ترجمة محلفة واحترافية بين العربية والتركية في تركيا.">نقدم خدمات ترجمة محلفة واحترافية بين العربية والتركية في تركيا.</p>
+    <div class="hero-quote" data-tr="tercüman · اليسر للترجمة المحلفة" data-en="tercüman · اليسر للترجمة المحلفة" data-ar="tercüman · اليسر للترجمة المحلفة">tercüman · اليسر للترجمة المحلفة</div>
+    <div class="hero-btns">
+      <button class="btn-p" data-tr="Hizmetleri İncele" data-en="Our Services" data-ar="استكشف الخدمات">استكشف الخدمات</button>
+      <button class="btn-o" data-tr="Bize Ulaşın" data-en="Contact Us" data-ar="تواصل معنا">تواصل معنا</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- Large decorative logo mark -->
+    <svg viewBox="0 0 220 220" width="220" height="220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer ring -->
+      <circle cx="110" cy="110" r="95" stroke="rgba(14,154,160,0.15)" stroke-width="1"/>
+      <circle cx="110" cy="110" r="72" stroke="rgba(14,154,160,0.25)" stroke-width="1"/>
+      <!-- Big upward arrow -->
+      <polygon points="72,118 95,62 118,118 106,118 106,155 84,155 84,118" fill="#0E9AA0" opacity="0.9"/>
+      <!-- Big rightward arrow -->
+      <polygon points="60,124 60,142 128,142 128,160 172,133 128,106 128,124" fill="#1A8FD1" opacity="0.85"/>
+      <!-- Accent dots -->
+      <circle cx="155" cy="72" r="4" fill="rgba(14,154,160,0.4)"/>
+      <circle cx="170" cy="85" r="2.5" fill="rgba(26,143,209,0.3)"/>
+      <circle cx="60" cy="170" r="3" fill="rgba(14,154,160,0.3)"/>
+    </svg>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">12+</div><div class="stat-label" data-tr="YIL DENEYİM" data-en="YEARS EXPERIENCE" data-ar="سنوات خبرة">سنوات خبرة</div></div>
+  <div class="stat"><div class="stat-num">20+</div><div class="stat-label" data-tr="DİL ÇİFTİ" data-en="LANGUAGE PAIRS" data-ar="زوج لغوي">زوج لغوي</div></div>
+  <div class="stat"><div class="stat-num">5000+</div><div class="stat-label" data-tr="TAMAMLANAN PROJE" data-en="COMPLETED PROJECTS" data-ar="مشروع مكتمل">مشروع مكتمل</div></div>
+</div>
+
+<!-- SERVICES -->
+<div class="section">
+  <div class="sec-label" data-tr="HİZMETLERİMİZ" data-en="OUR SERVICES" data-ar="خدماتنا">خدماتنا</div>
+  <h2 class="sec-title" data-tr="Her alanda profesyonel tercüme" data-en="Professional translation in every field" data-ar="ترجمة احترافية في كل المجالات">ترجمة احترافية في كل المجالات</h2>
+  <p class="sec-sub" data-tr="Resmi belgelerden teknik metinlere kadar doğruluk ve güvenilirlikle hizmet." data-en="From official documents to technical texts with precision and reliability." data-ar="من الوثائق الرسمية إلى النصوص التقنية بدقة وموثوقية عالية.">من الوثائق الرسمية إلى النصوص التقنية بدقة وموثوقية عالية.</p>
+  <div class="srv-grid">
+    <div class="srv-card">
+      <div class="srv-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="3" stroke="#0E9AA0" stroke-width="1.5"/><line x1="6" y1="7" x2="14" y2="7" stroke="#0E9AA0" stroke-width="1.2" stroke-linecap="round"/><line x1="6" y1="10" x2="12" y2="10" stroke="#0E9AA0" stroke-width="1.2" stroke-linecap="round"/><line x1="6" y1="13" x2="10" y2="13" stroke="#0E9AA0" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div class="srv-title" data-tr="Resmi belge tercümesi" data-en="Official document translation" data-ar="ترجمة الوثائق الرسمية">ترجمة الوثائق الرسمية</div>
+      <div class="srv-desc" data-tr="Kimlik, diploma, mahkeme kararı ve noter belgelerinin yeminli tercümesi." data-en="Sworn translation of IDs, diplomas, court orders and notary documents." data-ar="ترجمة معتمدة للهويات والشهادات وأوامر المحاكم والوثائق الرسمية.">ترجمة معتمدة للهويات والشهادات وأوامر المحاكم والوثائق الرسمية.</div>
+      <span class="srv-tag" data-tr="YEMİNLİ" data-en="SWORN" data-ar="محلفة">محلفة</span>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="#0E9AA0" stroke-width="1.5"/><ellipse cx="10" cy="10" rx="3.5" ry="8" stroke="#1A8FD1" stroke-width="1"/><line x1="2" y1="10" x2="18" y2="10" stroke="#0E9AA0" stroke-width="1" opacity="0.5"/></svg></div>
+      <div class="srv-title" data-tr="Arapça – Türkçe tercüme" data-en="Arabic – Turkish translation" data-ar="ترجمة عربي – تركي">ترجمة عربي – تركي</div>
+      <div class="srv-desc" data-tr="Anadili konuşanlardan oluşan ekibimizle doğal ve akıcı çeviriler." data-en="Natural and fluent translations by our native speaker team." data-ar="ترجمات طبيعية وسلسة من فريقنا من المتحدثين الأصليين.">ترجمات طبيعية وسلسة من فريقنا من المتحدثين الأصليين.</div>
+      <span class="srv-tag" data-tr="UZMANLIK" data-en="SPECIALTY" data-ar="تخصص">تخصص</span>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 5h6M4 9h4M11 5c0 3.5 5 3.5 5 7" stroke="#0E9AA0" stroke-width="1.4" stroke-linecap="round"/><path d="M17 5l-6 7" stroke="#1A8FD1" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <div class="srv-title" data-tr="Teknik ve hukuki tercüme" data-en="Technical & legal translation" data-ar="الترجمة التقنية والقانونية">الترجمة التقنية والقانونية</div>
+      <div class="srv-desc" data-tr="Sözleşme, rapor ve teknik dokümanlarda terminoloji doğruluğu." data-en="Terminology accuracy in contracts, reports and technical documents." data-ar="دقة المصطلحات في العقود والتقارير والوثائق التقنية.">دقة المصطلحات في العقود والتقارير والوثائق التقنية.</div>
+      <span class="srv-tag" data-tr="TEKNİK" data-en="TECHNICAL" data-ar="تقني">تقني</span>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2v16M2 10h16" stroke="#0E9AA0" stroke-width="1.4" stroke-linecap="round"/><circle cx="10" cy="10" r="7" stroke="#0E9AA0" stroke-width="1" opacity="0.4"/></svg></div>
+      <div class="srv-title" data-tr="Tıbbi tercüme" data-en="Medical translation" data-ar="الترجمة الطبية">الترجمة الطبية</div>
+      <div class="srv-desc" data-tr="Hasta dosyaları ve tıbbi raporların hassas çevirisi." data-en="Precise translation of patient files and medical reports." data-ar="ترجمة دقيقة لملفات المرضى والتقارير الطبية.">ترجمة دقيقة لملفات المرضى والتقارير الطبية.</div>
+      <span class="srv-tag" data-tr="TIBBI" data-en="MEDICAL" data-ar="طبي">طبي</span>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="6" width="16" height="11" rx="2" stroke="#0E9AA0" stroke-width="1.4"/><path d="M7 6V4a3 3 0 016 0v2" stroke="#1A8FD1" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <div class="srv-title" data-tr="Sözlü tercümanlık" data-en="Interpretation" data-ar="الترجمة الفورية">الترجمة الفورية</div>
+      <div class="srv-desc" data-tr="Toplantı ve mahkemelerde anlık tercümanlık." data-en="Simultaneous interpretation for meetings and courts." data-ar="ترجمة فورية للاجتماعات والمحاكم والمستشفيات.">ترجمة فورية للاجتماعات والمحاكم والمستشفيات.</div>
+      <span class="srv-tag" data-tr="SÖZLÜ" data-en="ORAL" data-ar="شفهي">شفهي</span>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 4h7M3 8h5M10 4c0 3 5 3 5 6" stroke="#0E9AA0" stroke-width="1.4" stroke-linecap="round"/><path d="M16 4l-6 7" stroke="#1A8FD1" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <div class="srv-title" data-tr="Kurumsal tercüme" data-en="Corporate translation" data-ar="الترجمة المؤسسية">الترجمة المؤسسية</div>
+      <div class="srv-desc" data-tr="Web sitesi, katalog ve pazarlama materyalleri çevirisi." data-en="Websites, catalogues and marketing materials translation." data-ar="ترجمة المواقع الإلكترونية والكتالوجات والمواد التسويقية.">ترجمة المواقع الإلكترونية والكتالوجات والمواد التسويقية.</div>
+      <span class="srv-tag" data-tr="KURUMSAL" data-en="CORPORATE" data-ar="مؤسسي">مؤسسي</span>
+    </div>
+  </div>
+</div>
+
+<!-- LANGUAGES -->
+<div class="langs-sec">
+  <div class="sec-label" data-tr="DİL PAKETLERİ" data-en="LANGUAGE PAIRS" data-ar="أزواج اللغات">أزواج اللغات</div>
+  <h2 class="sec-title" data-tr="Çalıştığımız diller" data-en="Languages we work with" data-ar="اللغات التي نعمل بها">اللغات التي نعمل بها</h2>
+  <p class="sec-sub" data-tr="Öncelikli dil çiftleri." data-en="Our primary language pairs." data-ar="أزواج لغاتنا الرئيسية وشبكة التواصل الدولية.">أزواج لغاتنا الرئيسية وشبكة التواصل الدولية.</p>
+  <div class="langs-grid">
+    <div class="lang-card"><div class="lang-flag">🇸🇦</div><div class="lang-name" data-tr="Arapça" data-en="Arabic" data-ar="العربية">العربية</div><div class="lang-native">العربية</div></div>
+    <div class="lang-card"><div class="lang-flag">🇹🇷</div><div class="lang-name" data-tr="Türkçe" data-en="Turkish" data-ar="التركية">التركية</div><div class="lang-native">Türkçe</div></div>
+    <div class="lang-card"><div class="lang-flag">🇬🇧</div><div class="lang-name" data-tr="İngilizce" data-en="English" data-ar="الإنجليزية">الإنجليزية</div><div class="lang-native">English</div></div>
+    <div class="lang-card"><div class="lang-flag">🇫🇷</div><div class="lang-name" data-tr="Fransızca" data-en="French" data-ar="الفرنسية">الفرنسية</div><div class="lang-native">Français</div></div>
+  </div>
+</div>
+
+<!-- WHY -->
+<div class="why-sec">
+  <div class="why-grid">
+    <div>
+      <div class="sec-label" data-tr="NEDEN BİZ?" data-en="WHY US?" data-ar="لماذا نحن؟">لماذا نحن؟</div>
+      <h2 class="sec-title" data-tr="Güven ve doğruluk her kelimede" data-en="Trust and accuracy in every word" data-ar="الثقة والدقة في كل كلمة">الثقة والدقة في كل كلمة</h2>
+      <p class="sec-sub" data-tr="Her projede en yüksek kalite standartlarını uyguluyoruz." data-en="We apply the highest quality standards in every project." data-ar="نطبق أعلى معايير الجودة في كل مشروع ونضمن الثقة الكاملة لعملائنا.">نطبق أعلى معايير الجودة في كل مشروع ونضمن الثقة الكاملة لعملائنا.</p>
+    </div>
+    <div class="why-pts">
+      <div class="why-pt"><div class="why-num">1</div><div><div class="why-pt-title" data-tr="Uzman kadro" data-en="Expert team" data-ar="فريق متخصص">فريق متخصص</div><div class="why-pt-text" data-tr="Anadili Arapça ve Türkçe uzman çevirmenler." data-en="Native Arabic and Turkish expert translators." data-ar="متخصصون متحدثون أصليون بالعربية والتركية.">متخصصون متحدثون أصليون بالعربية والتركية.</div></div></div>
+      <div class="why-pt"><div class="why-num">2</div><div><div class="why-pt-title" data-tr="Hızlı teslimat" data-en="Fast delivery" data-ar="تسليم سريع">تسليم سريع</div><div class="why-pt-text" data-tr="Acil projeler dahil süre garantisi." data-en="Delivery guarantee including urgent projects." data-ar="ضمان التسليم في الوقت المحدد بما في ذلك المشاريع العاجلة.">ضمان التسليم في الوقت المحدد بما في ذلك المشاريع العاجلة.</div></div></div>
+      <div class="why-pt"><div class="why-num">3</div><div><div class="why-pt-title" data-tr="Gizlilik" data-en="Confidentiality" data-ar="السرية التامة">السرية التامة</div><div class="why-pt-text" data-tr="Belgeleriniz tam gizlilikle işlenir." data-en="Your documents processed in strict confidence." data-ar="تُعالَج جميع وثائقكم بسرية تامة ولا تُشارك مطلقاً.">تُعالَج جميع وثائقكم بسرية تامة ولا تُشارك مطلقاً.</div></div></div>
+      <div class="why-pt"><div class="why-num">4</div><div><div class="why-pt-title" data-tr="Yeminli onay" data-en="Sworn certification" data-ar="ترجمة محلفة معتمدة">ترجمة محلفة معتمدة</div><div class="why-pt-text" data-tr="Resmi kurumlar için noter onaylı belge." data-en="Notarised documents valid for official institutions." data-ar="وثائق معتمدة من كاتب العدل صالحة للمؤسسات الرسمية.">وثائق معتمدة من كاتب العدل صالحة للمؤسسات الرسمية.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-sec">
+  <div>
+    <div class="sec-label" data-tr="İLETİŞİM" data-en="CONTACT" data-ar="اتصل بنا">اتصل بنا</div>
+    <h2 class="sec-title" data-tr="Bize ulaşın" data-en="Get in touch" data-ar="تواصل معنا">تواصل معنا</h2>
+    <p class="sec-sub" style="margin-bottom:2rem;" data-tr="Projenizi paylaşın, hemen dönüş yapalım." data-en="Share your project and we'll respond promptly." data-ar="شاركنا مشروعك وسنرد عليك في أقرب وقت ممكن.">شاركنا مشروعك وسنرد عليك في أقرب وقت ممكن.</p>
+
+    <div class="c-item">
+      <div class="c-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2C6.5 2 4.5 4 4.5 6.5c0 3.5 4.5 9.5 4.5 9.5s4.5-6 4.5-9.5C13.5 4 11.5 2 9 2z" stroke="#0E9AA0" stroke-width="1.3"/><circle cx="9" cy="6.5" r="1.8" stroke="#0E9AA0" stroke-width="1.2"/></svg></div>
+      <div>
+        <div class="c-label" data-tr="Adres" data-en="Address" data-ar="العنوان">العنوان</div>
+        <div class="c-val" data-tr="Nevşehir Merkezi, Türkiye" data-en="Nevşehir Central, Turkey" data-ar="نوشهير المركز، تركيا">نوشهير المركز، تركيا</div>
+      </div>
+    </div>
+
+    <div class="c-item">
+      <div class="c-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 3.5C3 3.5 5 2 7 4.5c0 0 1 1.5 0 3-.5.7-.8 1.3 0 2.3 1 1.2 2 2.2 3.2 3.2 1 .8 1.6.5 2.3 0 1-.8 2.5-.5 2.5-.5 2.5 2 1 4 1 4C5 18 0 13 3 3.5z" stroke="#0E9AA0" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+      <div>
+        <div class="c-label" data-tr="Telefon" data-en="Phone" data-ar="الهاتف">الهاتف</div>
+        <div class="c-val link">05536940050</div>
+      </div>
+    </div>
+
+    <div class="c-item">
+      <div class="c-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="2" stroke="#0E9AA0" stroke-width="1.3"/><path d="M2 6l7 5 7-5" stroke="#0E9AA0" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div>
+        <div class="c-label" data-tr="E-posta 1" data-en="Email 1" data-ar="البريد الإلكتروني الأول">البريد الإلكتروني</div>
+        <div class="c-val link">tercumanalyusr@gmail.com</div>
+      </div>
+    </div>
+
+    <div class="c-item">
+      <div class="c-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="4" width="14" height="10" rx="2" stroke="#1A8FD1" stroke-width="1.3"/><path d="M2 6l7 5 7-5" stroke="#1A8FD1" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <div>
+        <div class="c-label" data-tr="E-posta 2" data-en="Email 2" data-ar="البريد الإلكتروني الثاني">البريد الإلكتروني الرسمي</div>
+        <div class="c-val link">info@alyusr-tr.com</div>
+      </div>
+    </div>
+
+    <div class="c-item">
+      <div class="c-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#0E9AA0" stroke-width="1.3"/><ellipse cx="9" cy="9" rx="3" ry="7" stroke="#1A8FD1" stroke-width="1"/></svg></div>
+      <div>
+        <div class="c-label">Website</div>
+        <div class="c-val link">www.alyusr-tr.com</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="form-row"><label class="form-lbl" data-tr="Ad Soyad" data-en="Full Name" data-ar="الاسم الكامل">الاسم الكامل</label><input class="form-inp" type="text" data-placeholder-tr="Adınızı girin" data-placeholder-en="Enter your name" data-placeholder-ar="أدخل اسمك الكامل" placeholder="أدخل اسمك الكامل"></div>
+    <div class="form-row"><label class="form-lbl" data-tr="Telefon" data-en="Phone" data-ar="رقم الهاتف">رقم الهاتف</label><input class="form-inp" type="tel" data-placeholder-tr="Telefon numaranız" data-placeholder-en="Your phone number" data-placeholder-ar="رقم هاتفك" placeholder="رقم هاتفك"></div>
+    <div class="form-row"><label class="form-lbl" data-tr="E-posta" data-en="Email" data-ar="البريد الإلكتروني">البريد الإلكتروني</label><input class="form-inp" type="email" data-placeholder-tr="E-posta adresiniz" data-placeholder-en="your@email.com" data-placeholder-ar="بريدك@الإلكتروني.com" placeholder="بريدك@الإلكتروني.com"></div>
+    <div class="form-row">
+      <label class="form-lbl" data-tr="Dil çifti" data-en="Language pair" data-ar="زوج اللغات">زوج اللغات</label>
+      <select class="form-inp">
+        <option data-tr="Arapça → Türkçe" data-en="Arabic → Turkish" data-ar="عربي → تركي">عربي → تركي</option>
+        <option data-tr="Türkçe → Arapça" data-en="Turkish → Arabic" data-ar="تركي → عربي">تركي → عربي</option>
+        <option data-tr="İngilizce → Türkçe" data-en="English → Turkish" data-ar="إنجليزي → تركي">إنجليزي → تركي</option>
+        <option data-tr="Diğer" data-en="Other" data-ar="أخرى">أخرى</option>
+      </select>
+    </div>
+    <div class="form-row"><label class="form-lbl" data-tr="Mesajınız" data-en="Message" data-ar="رسالتك">رسالتك</label><textarea class="form-inp" data-placeholder-tr="Projenizi açıklayın..." data-placeholder-en="Describe your project..." data-placeholder-ar="صف مشروعك أو طلبك باختصار..." placeholder="صف مشروعك أو طلبك باختصار..."></textarea></div>
+    <button class="form-sub" data-tr="Teklif Gönder" data-en="Send Request" data-ar="إرسال الطلب">إرسال الطلب</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="foot-brand">اليسر – <span>Tercüman</span></div>
+    <div style="font-size:11px;color:rgba(200,235,240,0.35);margin-top:3px;" data-tr="Nevşehir Merkezi, Türkiye" data-en="Nevşehir Central, Turkey" data-ar="نوشهير المركز، تركيا">نوشهير المركز، تركيا</div>
+  </div>
+  <div class="foot-links">
+    <a href="#" data-tr="Hizmetler" data-en="Services" data-ar="الخدمات">الخدمات</a>
+    <a href="#" data-tr="Diller" data-en="Languages" data-ar="اللغات">اللغات</a>
+    <a href="#" data-tr="Hakkımızda" data-en="About" data-ar="من نحن">من نحن</a>
+    <a href="#" data-tr="Gizlilik" data-en="Privacy" data-ar="الخصوصية">الخصوصية</a>
+  </div>
+  <div class="foot-copy">© 2026 alyusr-tr.com</div>
+</footer>
+
+<script>
+document.body.className = 'ar';
+function setLang(lang){
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+  document.body.className = lang==='ar'?'ar':'';
+  document.querySelectorAll('[data-'+lang+']').forEach(el=>{
+    const v=el.getAttribute('data-'+lang);
+    if(el.tagName==='INPUT'||el.tagName==='TEXTAREA')return;
+    if(el.tagName==='OPTION'){el.textContent=v;return;}
+    el.innerHTML=v;
+  });
+  document.querySelectorAll('[data-placeholder-'+lang+']').forEach(el=>{
+    el.placeholder=el.getAttribute('data-placeholder-'+lang);
+  });
+  const isCairo = lang==='ar';
+  document.querySelectorAll('.btn-p,.btn-o,.nav-cta,.form-sub').forEach(b=>{
+    b.style.fontFamily=isCairo?"'Cairo',sans-serif":"'DM Sans',sans-serif";
+  });
+}
+</script>
